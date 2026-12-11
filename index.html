@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d0a">
+<title>PATETAS • Painel Minecraft</title>
+<style>
+:root{--bg:#070b08;--panel:#101812;--panel2:#0c130e;--line:#1d3525;--green:#39f078;--green2:#17c957;--text:#edf7ef;--muted:#91a497;--red:#ff6b6b;--yellow:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102519 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:248px;flex-shrink:0;background:#090f0b;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#54ff8d,#119b48);display:grid;place-items:center;color:#041108;font-weight:1000;font-size:22px;box-shadow:0 0 25px #39f07833}.brand strong{font-size:19px;letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.navlabel{font-size:10px;letter-spacing:1.6px;color:#698071;padding:0 11px;margin-bottom:4px}.nav{display:grid;gap:6px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#a8b9ad;padding:12px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#14251a;border-color:#244a30;color:var(--green)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;color:#6f8275;font-size:11px;padding:8px}
+.main{min-width:0;flex:1;padding:26px clamp(16px,4vw,42px) 45px;max-width:1500px;margin:0 auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;gap:10px;align-items:center}.statuspill{border:1px solid #244a30;background:#102016;color:var(--green);border-radius:99px;padding:7px 11px;font-size:12px}.menuBtn{display:none;background:#132218;border:1px solid var(--line);color:var(--green);padding:8px 11px;border-radius:9px}
+.page{display:none}.page.active{display:block}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 8px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 14px}.intro{color:var(--muted);margin:0 0 23px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.stat,.panel,.servercard{background:linear-gradient(145deg,#111c14,#0c130e);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 10px 30px #0002}.stat small{color:var(--muted)}.stat strong{display:block;font-size:29px;margin-top:6px}.stat .accent{color:var(--green)}.panel{margin:15px 0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.muted,.help{color:var(--muted)}.help{font-size:12px;margin-top:10px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:#bdcbbf}.field input,.field select{width:100%;min-width:0;background:#080e0a;border:1px solid #294332;color:var(--text);padding:12px 13px;border-radius:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #39f07818}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--green);color:#06130a;font-weight:800}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#193323;color:var(--green);border:1px solid #2b5638}.btn.ghost{background:transparent;color:#b9c9bd;border:1px solid #294332}.btn.danger{background:#351719;color:#ff9b9b;border:1px solid #71363a}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.serverlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.servercard{padding:16px}.serverhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.serverhead h3{margin:0;font-size:16px;overflow-wrap:anywhere}.badge{font-size:11px;border-radius:99px;padding:5px 9px;background:#1d2c22;color:#b6c8bb;white-space:nowrap}.badge.online{background:#12351e;color:var(--green)}.badge.offline{background:#35191b;color:#ff9292}.servermeta{font-size:12px;color:var(--muted);margin:9px 0}.empty{border:1px dashed #31513a;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}.notice{background:#172014;border:1px solid #47502b;color:#d8d9a7;padding:13px 15px;border-radius:12px;font-size:13px;margin:14px 0}.notice.green{border-color:#285637;background:#102017;color:#b6e9c2}.notice.error{border-color:#63343a;background:#241316;color:#ffb0b0}.tablewrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;min-width:450px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:600}.footer{color:#64776a;font-size:11px;margin-top:35px;text-align:center}.hidden{display:none!important}
+@media(max-width:800px){.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:270px;transform:translateX(-105%);transition:transform .22s;box-shadow:15px 0 50px #0008}.sidebar.open{transform:translateX(0)}.menuBtn{display:block}.main{padding:17px 15px 35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.serverlist{grid-template-columns:1fr}.topbar{margin-bottom:22px}}
+@media(max-width:430px){.grid{gap:9px}.stat{padding:14px}.stat strong{font-size:24px}.row{grid-template-columns:1fr}.topright .statuspill{font-size:10px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">P</div><div><strong>PATETAS</strong><small>PAINEL MINECRAFT</small></div></div>
+ <div><div class="navlabel">MENU PRINCIPAL</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button>
+  <button data-page="servers"><span class="ico">▣</span>Meus servidores</button>
+  <button data-page="connect"><span class="ico">＋</span>Adicionar servidor</button>
+  <button data-page="monitor"><span class="ico">◉</span>Monitoramento</button>
+ </nav></div>
+ <div><div class="navlabel">PREFERÊNCIAS</div><nav class="nav">
+  <button data-page="account"><span class="ico">◎</span>Minha conta</button>
+  <button data-page="help"><span class="ico">?</span>Ajuda</button>
+ </nav></div>
+ <div class="sidefoot">PATETAS • Painel web<br>Seus dados ficam neste aparelho.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menuBtn" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb" id="crumb">Visão geral</div></div><div class="topright"><span class="statuspill">● SISTEMA ATIVO</span></div></header>
+
+ <section class="page active" id="dashboard">
+  <div class="eyebrow">CENTRAL DE CONTROLE</div><h1>Seu mundo, suas regras.</h1><p class="intro">Gerencie e acompanhe seus servidores Minecraft em um só lugar.</p>
+  <div class="grid">
+   <div class="stat"><small>Servidores cadastrados</small><strong class="accent" id="totalServers">0</strong></div>
+   <div class="stat"><small>Online no último teste</small><strong id="onlineServers">0</strong></div>
+   <div class="stat"><small>Última verificação</small><strong style="font-size:17px" id="lastCheck">Ainda não</strong></div>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>Seus servidores</h2><button class="btn secondary" data-go="servers">Ver todos</button></div><div class="serverlist" id="dashboardServers"></div></div>
+  <div class="notice green">O PATETAS consulta o status público dos endereços cadastrados. A verificação automática acontece a cada 5 minutos enquanto esta página estiver aberta.</div>
+ </section>
+
+ <section class="page" id="servers">
+  <div class="eyebrow">SUA LISTA</div><h1>Meus servidores</h1><p class="intro">Consulte, edite ou remova os servidores salvos neste aparelho.</p>
+  <div class="panel"><div class="panelhead"><h2>Servidores cadastrados</h2><button class="btn" data-go="connect">＋ Adicionar</button></div><div class="serverlist" id="allServers"></div></div>
+ </section>
+
+ <section class="page" id="connect">
+  <div class="eyebrow">NOVO SERVIDOR</div><h1>Adicionar servidor</h1><p class="intro">Informe o endereço público do seu servidor para acompanhar o status.</p>
+  <div class="panel">
+   <form id="serverForm">
+    <div class="field"><label for="serverName">Nome para identificar</label><input id="serverName" maxlength="40" placeholder="Ex.: Meu Survival" required></div>
+    <div class="field"><label for="serverAddress">Endereço do servidor</label><input id="serverAddress" maxlength="180" placeholder="Ex.: meuservidor.aternos.me" required autocapitalize="none" autocomplete="off"></div>
+    <div class="row">
+     <div class="field"><label for="serverPort">Porta (opcional)</label><input id="serverPort" type="number" min="1" max="65535" placeholder="Padrão"></div>
+     <div class="field"><label for="serverEdition">Edição</label><select id="serverEdition"><option value="java">Java</option><option value="bedrock">Bedrock</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit" id="saveServer">Salvar servidor</button><button class="btn ghost hidden" type="button" id="cancelEdit">Cancelar edição</button></div>
+    <div class="help">Não informe sua senha do Aternos. Use somente o endereço público do servidor.</div>
+   </form>
+  </div>
+  <div class="notice">Importante: cadastrar o endereço não vincula sua conta Aternos nem permite ligar/desligar o servidor. O painel apenas tenta consultar o status público.</div>
+ </section>
+
+ <section class="page" id="monitor">
+  <div class="eyebrow">ACOMPANHAMENTO</div><h1>Monitoramento</h1><p class="intro">Consulte o status mais recente dos servidores cadastrados.</p>
+  <div class="panel"><div class="panelhead"><h2>Verificação de status</h2><button class="btn" id="checkNow">Verificar agora</button></div><p class="muted" id="monitorMessage">A consulta usa um serviço público externo e depende da disponibilidade dele.</p><div class="tablewrap"><table class="table"><thead><tr><th>Servidor</th><th>Status</th><th>Jogadores</th><th>Verificado</th></tr></thead><tbody id="monitorRows"><tr><td colspan="4">Nenhum servidor cadastrado.</td></tr></tbody></table></div></div>
+  <div class="notice">A checagem automática roda a cada 5 minutos somente enquanto o PATETAS estiver aberto e com a página visível. Ela não mantém servidores ligados.</div>
+ </section>
+
+ <section class="page" id="account">
+  <div class="eyebrow">PREFERÊNCIAS</div><h1>Minha conta</h1><p class="intro">Personalize como seu painel aparece neste aparelho.</p>
+  <div class="panel"><h2>Perfil local</h2><div class="field"><label for="displayName">Nome de exibição</label><input id="displayName" maxlength="40" placeholder="Como deseja ser chamado?"></div><button class="btn" id="saveProfile">Salvar perfil</button><p class="help">Este perfil e os servidores ficam salvos apenas neste navegador e aparelho.</p></div>
+  <div class="panel"><h2>Login Google</h2><p class="muted">O login Google real ainda precisa de configuração de autenticação e de um serviço de conta. Esta versão não solicita nem armazena sua senha Google.</p><button class="btn ghost" disabled>Login Google — ainda não configurado</button></div>
+ </section>
+
+ <section class="page" id="help">
+  <div class="eyebrow">CENTRAL DE AJUDA</div><h1>Ajuda e informações</h1>
+  <div class="panel"><h2>Como cadastrar um servidor Aternos</h2><ol class="muted" style="padding-left:20px;line-height:1.9"><li>Abra o Aternos pelo site oficial.</li><li>Entre na sua conta diretamente no Aternos.</li><li>Veja o endereço público do servidor.</li><li>Volte ao PATETAS e cadastre endereço e porta, se houver.</li><li>Abra Monitoramento e toque em “Verificar agora”.</li></ol><a class="btn secondary" href="https://aternos.org/" target="_blank" rel="noopener noreferrer">Abrir Aternos ↗</a></div>
+  <div class="notice">O PATETAS não é afiliado à Aternos ou à Mojang. Não controla o painel Aternos, não inicia nem reinicia servidores e não contorna limites da hospedagem. Login Google e sincronização entre aparelhos serão etapas futuras.</div>
+ </section>
+ <footer class="footer">PATETAS • Painel de servidores Minecraft • Versão 3.0</footer>
+</main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+// Chave mantida para preservar os servidores salvos nas versões anteriores.
+const SERVER_KEY = 'minepulse_servers';
+// Chave mantida para preservar o perfil salvo nas versões anteriores.
+const PROFILE_KEY = 'minepulse_profile';
+let servers = readStorage(SERVER_KEY, []);
+if (!Array.isArray(servers)) servers = [];
+let editingId = null;
+let checking = false;
+
+function readStorage(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch (error) { console.warn('Falha ao ler dados locais:', error); return fallback; }
+}
+function saveStorage() {
+  try { localStorage.setItem(SERVER_KEY, JSON.stringify(servers)); return true; }
+  catch (error) { alert('Não foi possível salvar. Verifique o espaço disponível no navegador.'); return false; }
+}
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function safeDate(value) {
+  if (!value) return 'Ainda não';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'Ainda não' : date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function navigate(page) {
+  const target = $(page);
+  if (!target || !target.classList.contains('page')) page = 'dashboard';
+  document.querySelectorAll('.page').forEach(section => section.classList.toggle('active', section.id === page));
+  document.querySelectorAll('.nav button').forEach(button => button.classList.toggle('active', button.dataset.page === page));
+  const labels = {dashboard:'Visão geral',servers:'Meus servidores',connect:'Adicionar servidor',monitor:'Monitoramento',account:'Minha conta',help:'Ajuda'};
+  $('crumb').textContent = labels[page] || 'PATETAS';
+  $('sidebar').classList.remove('open');
+  if (page === 'monitor') renderMonitor();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => navigate(button.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.go)));
+$('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+
+function serverCard(server) {
+  const online = server.online === true;
+  const badge = server.checkedAt ? (online ? '<span class="badge online">● Online</span>' : '<span class="badge offline">● Offline / sem resposta</span>') : '<span class="badge">Não verificado</span>';
+  return `<article class="servercard"><div class="serverhead"><h3>${escapeHTML(server.name)}</h3>${badge}</div><div class="servermeta">${escapeHTML(server.address)}${server.port ? ':'+escapeHTML(server.port) : ''} • ${server.edition === 'bedrock' ? 'Bedrock' : 'Java'}</div><div class="servermeta">${server.players ? escapeHTML(server.players) : 'Jogadores: —'} • Verificado: ${safeDate(server.checkedAt)}</div><div class="actions"><button class="btn secondary" data-action="check" data-id="${escapeHTML(server.id)}">Verificar</button><button class="btn ghost" data-action="edit" data-id="${escapeHTML(server.id)}">Editar</button><button class="btn danger" data-action="delete" data-id="${escapeHTML(server.id)}">Excluir</button></div></article>`;
+}
+function bindCardActions(root) {
+  root.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', async () => {
+    const server = servers.find(item => String(item.id) === button.dataset.id);
+    if (!server) return;
+    if (button.dataset.action === 'edit') {
+      editingId = server.id; $('serverName').value = server.name; $('serverAddress').value = server.address;
+      $('serverPort').value = server.port || ''; $('serverEdition').value = server.edition || 'java';
+      $('saveServer').textContent = 'Salvar alterações'; $('cancelEdit').classList.remove('hidden'); navigate('connect');
+    } else if (button.dataset.action === 'delete') {
+      if (confirm('Excluir o servidor "' + server.name + '" deste aparelho?')) {
+        servers = servers.filter(item => String(item.id) !== String(server.id)); saveStorage(); renderAll();
+      }
+    } else if (button.dataset.action === 'check') {
+      await checkServer(server); renderAll();
+    }
+  }));
+}
+function renderLists() {
+  const cards = servers.length ? servers.map(serverCard).join('') : '<div class="empty">Nenhum servidor cadastrado ainda.<br>Toque em “Adicionar servidor” para começar.</div>';
+  $('dashboardServers').innerHTML = cards;
+  $('allServers').innerHTML = cards;
+  bindCardActions($('dashboardServers')); bindCardActions($('allServers'));
+  $('totalServers').textContent = String(servers.length);
+  $('onlineServers').textContent = String(servers.filter(server => server.online === true).length);
+  const latest = servers.map(server => server.checkedAt).filter(Boolean).sort().at(-1);
+  $('lastCheck').textContent = safeDate(latest);
+}
+function renderMonitor() {
+  const rows = servers.length ? servers.map(server => {
+    const status = !server.checkedAt ? 'Não verificado' : server.online ? 'Online' : 'Offline / sem resposta';
+    const players = server.players || '—';
+    return `<tr><td>${escapeHTML(server.name)}</td><td>${escapeHTML(status)}</td><td>${escapeHTML(players)}</td><td>${safeDate(server.checkedAt)}</td></tr>`;
+  }).join('') : '<tr><td colspan="4">Nenhum servidor cadastrado.</td></tr>';
+  $('monitorRows').innerHTML = rows;
+}
+function renderAll() { renderLists(); renderMonitor(); }
+
+function normalizeAddress(raw) {
+  let value = String(raw || '').trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
+  if (!value || /\s/.test(value)) return '';
+  return value;
+}
+$('serverForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = $('serverName').value.trim();
+  const address = normalizeAddress($('serverAddress').value);
+  const portText = $('serverPort').value.trim();
+  const port = portText ? Number(portText) : null;
+  if (!name || !address) { alert('Preencha o nome e o endereço do servidor.'); return; }
+  if (port !== null && (!Number.isInteger(port) || port < 1 || port > 65535)) { alert('Informe uma porta válida entre 1 e 65535.'); return; }
+  if (editingId !== null) {
+    const current = servers.find(item => String(item.id) === String(editingId));
+    if (current) Object.assign(current,{name,address,port,edition:$('serverEdition').value});
+  } else {
+    servers.push({id: String(Date.now()) + Math.random().toString(16).slice(2),name,address,port,edition:$('serverEdition').value,online:null,players:'',checkedAt:null});
+  }
+  if (!saveStorage()) return;
+  resetForm(); renderAll(); navigate('servers');
+});
+function resetForm() {
+  $('serverForm').reset(); editingId = null; $('saveServer').textContent = 'Salvar servidor'; $('cancelEdit').classList.add('hidden');
+}
+$('cancelEdit').addEventListener('click', resetForm);
+
+async function checkServer(server) {
+  if (!server) return;
+  const host = server.address;
+  const port = server.port ? ':' + server.port : '';
+  const endpoint = server.edition === 'bedrock' ? 'bedrock/3/' : '3/';
+  const url = 'https://api.mcsrvstat.us/' + endpoint + encodeURIComponent(host + port);
+  try {
+    const response = await fetch(url,{method:'GET',cache:'no-store'});
+    if (!response.ok) throw new Error('Serviço de consulta respondeu ' + response.status);
+    const data = await response.json();
+    server.online = data.online === true;
+    server.players = data.online && data.players ? `${data.players.online ?? 0}/${data.players.max ?? '?'}` : '';
+    server.checkedAt = new Date().toISOString();
+    server.checkError = '';
+  } catch (error) {
+    server.online = false;
+    server.players = '';
+    server.checkedAt = new Date().toISOString();
+    server.checkError = 'Não foi possível consultar agora';
+    console.warn('Falha na consulta de status:', error);
+  }
+  saveStorage();
+}
+async function checkAll() {
+  if (checking || !servers.length) return;
+  checking = true;
+  $('checkNow').disabled = true; $('checkNow').textContent = 'Consultando…';
+  $('monitorMessage').textContent = 'Consultando os endereços cadastrados. Isso pode levar alguns segundos.';
+  try {
+    for (const server of servers) await checkServer(server);
+    $('monitorMessage').textContent = 'Consulta concluída. Se algum resultado falhar, tente novamente mais tarde.';
+    renderAll();
+  } finally {
+    checking = false; $('checkNow').disabled = false; $('checkNow').textContent = 'Verificar agora';
+  }
+}
+$('checkNow').addEventListener('click', checkAll);
+
+$('saveProfile').addEventListener('click', () => {
+  const profile = {name:$('displayName').value.trim()};
+  try { localStorage.setItem(PROFILE_KEY,JSON.stringify(profile)); alert('Perfil salvo neste aparelho.'); }
+  catch (error) { alert('Não foi possível salvar o perfil neste navegador.'); }
+});
+const savedProfile = readStorage(PROFILE_KEY,{});
+if (savedProfile && typeof savedProfile.name === 'string') $('displayName').value = savedProfile.name;
+renderAll();
+setInterval(() => {
+  if (!document.hidden && servers.length) checkAll();
+}, 5 * 60 * 1000);
+</script>
+</body>
+</html>
